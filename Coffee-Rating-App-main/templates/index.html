@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Premium Coffee House</title>
+    <style>
+        body { 
+            /* New aesthetic cafe background */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover; 
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0; display: flex; justify-content: center; padding: 40px;
+        }
+        .app-container { 
+            width: 480px; background: rgba(255, 255, 255, 0.98); 
+            border-radius: 25px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 8px solid #1a1a1a; 
+        }
+        .header { background: #2c3e50; color: white; text-align: center; padding: 35px; }
+        .header h1 { font-size: 28px; margin: 0; text-transform: uppercase; letter-spacing: 3px; font-weight: 300; }
+        
+        .coffee-item { 
+            display: flex; align-items: center; padding: 20px; 
+            border-bottom: 1px solid #eee; transition: 0.3s;
+            position: relative;
+        }
+        .coffee-item:hover { background: #fdfaf6; }
+        
+        .coffee-img { 
+            width: 85px; height: 85px; border-radius: 15px; 
+            object-fit: cover; margin-right: 20px;
+            background: #f0f0f0; /* Gray box while loading */
+        }
+        
+        .details { flex-grow: 1; }
+        .details h3 { margin: 0; font-size: 19px; color: #2c3e50; }
+        .details p { margin: 5px 0; font-size: 12px; color: #7f8c8d; line-height: 1.5; }
+        .votes-label { font-weight: 600; font-size: 13px; color: #34495e; }
+
+        .plus-btn { 
+            background: #3498db; color: white; border: none; 
+            width: 45px; height: 45px; border-radius: 12px; 
+            font-size: 24px; font-weight: bold; cursor: pointer;
+            opacity: 0; transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .coffee-item:hover .plus-btn { opacity: 1; }
+        .plus-btn:hover { background: #2980b9; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>THE GREAT COFFEE</h1>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">Premium Selection</p>
+        </div>
+        
+        {% for coffee in coffees %}
+        <div class="coffee-item">
+            <img src="{{ coffee['image_url'] }}" 
+                 class="coffee-img" 
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=100';">
+            <div class="details">
+                <h3>{{ coffee['name'] }}</h3>
+                <p>{{ coffee['description'] }}</p>
+                <div class="votes-label">Votes: {{ coffee['votes'] }}</div>
+            </div>
+            <form action="{{ url_for('vote', coffee_id=coffee['id']) }}" method="POST">
+                <button type="submit" class="plus-btn">+</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
